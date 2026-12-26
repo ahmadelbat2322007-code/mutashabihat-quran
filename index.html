@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُتَشَابِهَات — اختبارات متشابهات القرآن الكريم كاملة</title>
+  <meta
+    name="description"
+    content="موقع تفاعلي شامل لاختبارات ومراجعة متشابهات القرآن الكريم كاملة في الثلاثين جزءاً، بالرسم العثماني الموثق مع تمييز الفروق اللفظية وموسوعة بحثية وبنك للأخطاء وخريطة إتقان الأجزاء."
+  />
+  <meta name="theme-color" content="#114B3C" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='12' fill='%23114B3C'/%3E%3Crect x='13' y='13' width='22' height='22' rx='2' stroke='%23D4A853' stroke-width='2.4'/%3E%3Crect x='13' y='13' width='22' height='22' rx='2' stroke='%23D4A853' stroke-width='2.4' transform='rotate(45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='4.2' fill='%23D4A853'/%3E%3C/svg%3E" />
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/AmiriQuran-Regular.ttf" crossorigin />
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/Amiri-Regular.ttf" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-script="uthmani">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brand-home-btn" aria-label="العودة للرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+            <rect x="11" y="11" width="26" height="26" rx="2" stroke="currentColor" stroke-width="2" />
+            <rect x="11" y="11" width="26" height="26" rx="2" stroke="currentColor" stroke-width="2" transform="rotate(45 24 24)" />
+            <circle cx="24" cy="24" r="5.5" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">مُتَشَابِهَات</span>
+          <span class="brand-sub">إتقان متشابهات القرآن الكريم</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <button type="button" class="nav-btn is-active" data-view="quiz" id="nav-quiz">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          الاختبار
+        </button>
+        <button type="button" class="nav-btn" data-view="encyclopedia" id="nav-encyclopedia">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          الموسوعة
+        </button>
+        <button type="button" class="nav-btn" data-view="review" id="nav-review">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          المراجعة
+          <span class="nav-badge" id="nav-mistakes-badge"></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="stats" id="nav-stats">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          الإحصاءات
+        </button>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="ctrl-btn" id="script-toggle-btn" title="تبديل بين الرسم العثماني والإملائي">
+          <span id="script-toggle-label">عثماني</span>
+        </button>
+        <button type="button" class="ctrl-btn icon-only" id="theme-toggle-btn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">
+          <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== VIEW 1: QUIZ ==================== -->
+    <section id="view-quiz" class="view-panel is-active" aria-label="الاختبار">
+      <!-- Setup Screen -->
+      <div id="quiz-setup">
+        <div class="hero">
+          <div class="hero-ornament" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="6" y="6" width="12" height="12" />
+              <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" />
+            </svg>
+          </div>
+          <h1>اختبر حفظك في متشابهات القرآن الكريم</h1>
+          <p class="hero-lead">
+            منصة قرآنية تفاعلية تغطي متشابهات الأجزاء الثلاثين كاملة بالرسم العثماني الموثق — مع أسئلة متنوّعة وتمييز دقيق لمواضع الاختلاف اللفظي ومراجعة ذكية لأخطائك.
+          </p>
+          <div class="hero-stats" id="hero-stats">
+            <span class="hero-stat"><strong id="stat-total-groups">١٬٠٩٥</strong> مجموعة متشابهة</span>
+            <span class="stat-dot" aria-hidden="true"></span>
+            <span class="hero-stat"><strong>٣٠</strong> جزءاً</span>
+            <span class="stat-dot" aria-hidden="true"></span>
+            <span class="hero-stat"><strong id="stat-total-surahs">١٠٦</strong> سورة</span>
+            <span class="stat-dot" aria-hidden="true"></span>
+            <span class="hero-stat"><strong id="stat-total-ayahs">٢٬٤٢٨</strong> آية موثّقة</span>
+          </div>
+        </div>
+
+        <div class="presets-row" aria-label="اختبارات سريعة">
+          <button type="button" class="preset-btn" data-preset="quick" id="preset-quick">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+            اختبار سريع (١٠ أسئلة)
+          </button>
+          <button type="button" class="preset-btn" data-preset="baqarah" id="preset-baqarah">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+            متشابهات سورة البقرة
+          </button>
+          <button type="button" class="preset-btn" data-preset="juz30" id="preset-juz30">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+            متشابهات جزء عمّ
+          </button>
+          <button type="button" class="preset-btn" data-preset="fawasil" id="preset-fawasil">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+            تحدي الخواتيم والفواصل
+          </button>
+          <button type="button" class="preset-btn" data-preset="mistakes" id="preset-mistakes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></svg>
+            مراجعة أخطائي
+          </button>
+        </div>
+
+        <div class="config-card">
+          <div class="config-header">
+            <h2>إعداد الاختبار المخصّص</h2>
+            <span class="match-count">المتاح حسب اختيارك: <strong id="cfg-available-count">١٬٠٩٥</strong> مجموعة</span>
+          </div>
+
+          <div class="config-grid">
+            <div class="field-group full-span">
+              <span class="field-label">النطاق القرآني</span>
+              <div class="seg-row" id="cfg-scope-btns">
+                <button type="button" class="seg-btn is-selected" data-scope="all">القرآن كاملاً (من ١ إلى ٣٠)</button>
+                <button type="button" class="seg-btn" data-scope="juz">أجزاء محددة</button>
+                <button type="button" class="seg-btn" data-scope="surah">سورة محددة</button>
+                <button type="button" class="seg-btn" data-scope="mistakes">أخطائي السابقة</button>
+                <button type="button" class="seg-btn" data-scope="bookmarks">المحفوظات فقط</button>
+              </div>
+              <div class="scope-picker" id="scope-juz-picker">
+                <div class="juz-chips" id="cfg-juz-chips" aria-label="اختر الأجزاء"></div>
+              </div>
+              <div class="scope-picker" id="scope-surah-picker">
+                <select class="select-input" id="cfg-surah-select" aria-label="اختر السورة"></select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="cfg-cat-select">تصنيف المتشابهات</label>
+              <select class="select-input" id="cfg-cat-select">
+                <option value="all">جميع التصنيفات</option>
+                <option value="diff">فروق الألفاظ والحروف الدقيقة</option>
+                <option value="opening">بدايات الآيات والصدور</option>
+                <option value="ending">خواتيم الآيات والفواصل</option>
+                <option value="pair">الثنائيات المتشابهة (موضعين)</option>
+                <option value="exact">الآيات المتكررة حرفياً</option>
+                <option value="sequence">متشابهات السياق والآيات المتتالية</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="cfg-qtype-select">نمط الأسئلة</label>
+              <select class="select-input" id="cfg-qtype-select">
+                <option value="mixed">متنوّع (تحدّي شامل)</option>
+                <option value="pick_exact">أيهما الصحيح في السورة؟ (الأصعب)</option>
+                <option value="which_surah">في أي سورة وردت الآية؟</option>
+                <option value="complete_verse">أكمل الآية المتشابهة</option>
+                <option value="count_occurrences">إحصاء مواضع الآية المتكررة</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">مصدر الأسئلة</span>
+              <div class="seg-row" id="cfg-source-btns">
+                <button type="button" class="seg-btn is-selected" data-source="all">الموسوعة الكاملة</button>
+                <button type="button" class="seg-btn" data-source="curated">أشهر المتشابهات للحفاظ</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">عدد الأسئلة</span>
+              <div class="seg-row" id="cfg-count-btns">
+                <button type="button" class="seg-btn" data-count="10">١٠</button>
+                <button type="button" class="seg-btn is-selected" data-count="20">٢٠</button>
+                <button type="button" class="seg-btn" data-count="30">٣٠</button>
+                <button type="button" class="seg-btn" data-count="50">٥٠</button>
+                <button type="button" class="seg-btn" data-count="0">مفتوح</button>
+              </div>
+            </div>
+
+            <div class="field-group full-span">
+              <div class="toggles-row">
+                <label class="switch-label">
+                  <input type="checkbox" id="cfg-timer-chk" />
+                  تفعيل مؤقت (٣٠ ثانية لكل سؤال)
+                </label>
+                <label class="switch-label">
+                  <input type="checkbox" id="cfg-hide-ayah-chk" />
+                  إخفاء رقم الآية لزيادة التحدي
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="config-footer">
+            <span class="config-hint">تُحفظ نتائجك وأخطاؤك تلقائياً في متصفحك دون الحاجة لإنترنت أو حساب.</span>
+            <button type="button" class="btn-primary" id="start-quiz-btn">
+              ابدأ الاختبار الآن
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Arena -->
+      <div id="quiz-arena" class="arena" hidden>
+        <div class="arena-topbar">
+          <div class="arena-metrics">
+            <span class="metric-pill" id="arena-qnum">السؤال ١ / ٢٠</span>
+            <span class="metric-pill score">الصحيح: <strong id="arena-score">٠</strong></span>
+            <span class="metric-pill streak">التتابع: <strong id="arena-streak">٠</strong></span>
+            <span class="metric-pill timer" id="arena-timer-pill" hidden>الوقت: <strong id="arena-timer-val">٣٠</strong> ث</span>
+          </div>
+          <button type="button" class="btn-ghost" id="arena-exit-btn">
+            إنهاء الاختبار
+          </button>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="arena-progress-fill"></div>
+        </div>
+
+        <article class="question-card" id="question-card"></article>
+      </div>
+
+      <!-- Summary Screen -->
+      <div id="quiz-summary" class="summary-card" hidden></div>
+    </section>
+
+    <!-- ==================== VIEW 2: ENCYCLOPEDIA ==================== -->
+    <section id="view-encyclopedia" class="view-panel" aria-label="الموسوعة">
+      <div class="page-head">
+        <div>
+          <h2>موسوعة متشابهات القرآن الكريم</h2>
+          <p>ابحث في جميع الآيات المتشابهة بدون تشكيل، وصفِّ حسب الجزء أو السورة أو نوع التشابه مع إبراز موضع الاختلاف.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <label for="ency-search" class="sr-only">بحث في الآيات</label>
+          <input
+            type="search"
+            id="ency-search"
+            class="text-input"
+            placeholder="ابحث بجزء من الآية أو اسم السورة (مثال: بلدا امنا، يظلمون، الكهف)..."
+          />
+        </div>
+        <select id="ency-juz-filter" class="select-input" aria-label="تصفية بالجزء">
+          <option value="all">كل الأجزاء (٣٠ جزءاً)</option>
+        </select>
+        <select id="ency-surah-filter" class="select-input" aria-label="تصفية بالسورة">
+          <option value="all">كل السور</option>
+        </select>
+        <select id="ency-cat-filter" class="select-input" aria-label="تصفية بالتصنيف">
+          <option value="all">كل التصنيفات</option>
+          <option value="diff">فروق الألفاظ والحروف</option>
+          <option value="opening">بدايات الآيات</option>
+          <option value="ending">خواتيم وفواصل</option>
+          <option value="pair">ثنائيات متشابهة</option>
+          <option value="exact">آيات متكررة حرفياً</option>
+          <option value="sequence">آيات متتالية</option>
+        </select>
+        <select id="ency-src-filter" class="select-input" aria-label="تصفية بالمصدر">
+          <option value="all">الموسوعة الكاملة</option>
+          <option value="curated">أشهر المتشابهات فقط</option>
+        </select>
+      </div>
+
+      <div class="results-info">
+        <span id="ency-results-count">جارٍ التحميل...</span>
+        <button type="button" class="btn-ghost" id="ency-reset-btn">مسح الفلاتر</button>
+      </div>
+
+      <div class="ency-list" id="ency-list"></div>
+      <div class="load-more-wrap">
+        <button type="button" class="btn-secondary" id="ency-load-more-btn" hidden>عرض المزيد</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: REVIEW ==================== -->
+    <section id="view-review" class="view-panel" aria-label="المراجعة">
+      <div class="page-head">
+        <div>
+          <h2>دفتر المراجعة والأخطاء</h2>
+          <p>تُجمع هنا تلقائياً كل الأسئلة التي أخطأت فيها والمجموعات التي حفظتها لتثبيت حفظك.</p>
+        </div>
+      </div>
+
+      <div class="subtabs" role="tablist">
+        <button type="button" class="subtab-btn is-active" data-subtab="mistakes" id="subtab-mistakes" role="tab">
+          الأخطاء السابقة (<span id="mistakes-tab-count">٠</span>)
+        </button>
+        <button type="button" class="subtab-btn" data-subtab="bookmarks" id="subtab-bookmarks" role="tab">
+          المحفوظات (<span id="bookmarks-tab-count">٠</span>)
+        </button>
+      </div>
+
+      <div id="review-actions-bar" class="results-info"></div>
+      <div id="review-list" class="ency-list"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: STATS ==================== -->
+    <section id="view-stats" class="view-panel" aria-label="الإحصاءات">
+      <div class="page-head">
+        <div>
+          <h2>خريطة الإتقان والإحصاءات</h2>
+          <p>تتبّع تقدّمك في أجزاء القرآن الثلاثين وتصنيفات المتشابهات، واضغط على أي جزء لبدء اختبار فوري فيه.</p>
+        </div>
+        <button type="button" class="btn-danger-soft" id="stats-reset-btn">إعادة ضبط الإحصاءات</button>
+      </div>
+
+      <div class="stats-overview" id="stats-overview"></div>
+
+      <div class="stats-section">
+        <h3>خريطة الأجزاء الثلاثين</h3>
+        <p class="sub">الأخضر: إتقان مرتفع (٨٠٪ فأكثر) • الذهبي: جيّد (٥٠–٧٩٪) • الأحمر: يحتاج مراجعة (أقل من ٥٠٪). انقر على أي جزء للاختبار فيه.</p>
+        <div class="juz-map" id="stats-juz-map"></div>
+      </div>
+
+      <div class="stats-section">
+        <h3>الدقة حسب تصنيف المتشابهات</h3>
+        <p class="sub">تعرّف على نوع المتشابهات الذي يحتاج منك تركيزاً أكبر.</p>
+        <div class="cat-bars" id="stats-cat-bars"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      النص القرآني بالرسم العثماني برواية حفص عن عاصم — تم التحقق آلياً من جميع الآيات وأرقام السور من قاعدة بيانات المصحف الشريف.
+      <br />
+      <strong>مُتَشَابِهَات</strong> • يعمل بالكامل دون اتصال بالإنترنت.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/mutashabihat-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
