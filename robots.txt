@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmadelbat2322007-code.github.io/mutashabihat-quran/sitemap.xml
